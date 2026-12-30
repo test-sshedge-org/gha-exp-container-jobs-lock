@@ -1,0 +1,16 @@
+name: K3 tag-only service
+on:
+  workflow_dispatch:
+    inputs:
+      image:
+        type: string
+        default: alpine:3.20
+permissions: {}
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      cache:
+        image: redis:7
+    steps:
+      - run: echo service started

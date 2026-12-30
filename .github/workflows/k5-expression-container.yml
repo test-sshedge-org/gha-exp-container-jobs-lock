@@ -1,0 +1,14 @@
+name: K5 expression job container
+on:
+  workflow_dispatch:
+    inputs:
+      image:
+        type: string
+        default: alpine:3.20
+permissions: {}
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    container: ${{ inputs.image }}
+    steps:
+      - run: echo ok

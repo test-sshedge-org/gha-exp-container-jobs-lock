@@ -1,0 +1,15 @@
+name: K1 digest job container
+on:
+  workflow_dispatch:
+    inputs:
+      image:
+        type: string
+        default: alpine:3.20
+permissions: {}
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    container:
+      image: semgrep/semgrep:1.125.0@sha256:16783c52158c4c874576f53579b42b3e793210546e2dfac4c5e49e18038ac383
+    steps:
+      - run: semgrep --version
